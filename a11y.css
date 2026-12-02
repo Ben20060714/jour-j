@@ -1,0 +1,4 @@
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible { outline: 2px solid #b9914b; outline-offset: 4px; }
