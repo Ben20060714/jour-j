@@ -27,7 +27,7 @@ if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+  menuButton.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
   mobileMenu.classList.toggle('is-open', !isOpen);
   mobileMenu.setAttribute('aria-hidden', String(isOpen));
 });
@@ -49,6 +49,6 @@ tabs.forEach((tab) => tab.addEventListener('click', () => {
 document.querySelector('.contact-form')?.addEventListener('submit', (event) => {
   event.preventDefault();
   const status = event.currentTarget.querySelector('.form-status');
-  status.textContent = 'Thank you — your hello is on its way. We’ll be in touch soon.';
+  status.textContent = 'Merci — votre message a bien été envoyé. Nous vous répondrons bientôt.';
   event.currentTarget.reset();
 });
