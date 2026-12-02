@@ -60,7 +60,3 @@ Le projet prend en compte les bonnes pratiques suivantes :
 - prise en charge de `prefers-reduced-motion` ;
 - mise en page adaptée aux écrans mobiles.
 
-## Licence
-
-Projet créé à des fins de démonstration.
-
