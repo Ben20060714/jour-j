@@ -27,7 +27,7 @@ La page présente :
 
 ## Lancer le projet
 
-Le projet est une page statique. Il suffit d’ouvrir `index.html` dans un navigateur.
+Le projet est une SPA multipage vanilla : chaque grande rubrique est une vue distincte, pilotée par un routeur hash côté client, sans rechargement de page. Il suffit d'ouvrir `index.html` dans un navigateur.
 
 Pour utiliser un serveur local :
 
@@ -44,7 +44,7 @@ jour-j/
 ├── index.html     # Structure de la page
 ├── styles.css     # Styles principaux et responsive
 ├── a11y.css       # États de focus accessibles
-├── app.js         # Interactions et animations
+├── app.js         # Routeur SPA multipage, interactions et animations
 ├── .gitignore
 └── README.md
 ```
@@ -59,4 +59,3 @@ Le projet prend en compte les bonnes pratiques suivantes :
 - lien « Aller au contenu » ;
 - prise en charge de `prefers-reduced-motion` ;
 - mise en page adaptée aux écrans mobiles.
-

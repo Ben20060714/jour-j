@@ -21,6 +21,22 @@
   box-sizing: border-box
 }
 
+/* SPA views: inactive pages must never be laid out, even when a component
+   later declares its own display mode (grid, flex, block, ...). */
+[hidden] {
+  display: none !important
+}
+
+#main-content {
+  transition: opacity .22s ease, transform .22s ease;
+  will-change: opacity, transform
+}
+
+#main-content.is-route-leaving {
+  opacity: 0;
+  transform: translateY(10px)
+}
+
 html {
   scroll-behavior: smooth
 }
@@ -119,6 +135,7 @@ textarea {
 }
 
 .desktop-nav a:hover,
+.desktop-nav a[aria-current='page'],
 .text-link:hover,
 .nav-cta:hover {
   color: var(--gold)
@@ -997,7 +1014,17 @@ textarea {
   .menu-toggle span {
     width: 23px;
     height: 1px;
-    background: var(--ink)
+    background: var(--ink);
+    transform-origin: center;
+    transition: transform .22s ease, opacity .16s ease, background .22s ease
+  }
+
+  .menu-toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(3.5px) rotate(45deg)
+  }
+
+  .menu-toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg)
   }
 
   .mobile-menu {
@@ -1006,13 +1033,43 @@ textarea {
     z-index: 9;
     background: var(--cream);
     padding: 20px 22px 28px;
-    display: none;
-    box-shadow: 0 12px 25px rgba(40, 25, 25, .08)
+    display: grid;
+    gap: 16px;
+    box-shadow: 0 12px 25px rgba(40, 25, 25, .08);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-14px);
+    transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s
   }
 
   .mobile-menu.is-open {
-    display: grid;
-    gap: 16px
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s
+  }
+
+  .mobile-menu>a {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease
+  }
+
+  .mobile-menu.is-open>a {
+    opacity: 1;
+    transform: translateY(0)
+  }
+
+  .mobile-menu.is-open>a:nth-child(1) { transition-delay: .04s }
+  .mobile-menu.is-open>a:nth-child(2) { transition-delay: .08s }
+  .mobile-menu.is-open>a:nth-child(3) { transition-delay: .12s }
+  .mobile-menu.is-open>a:nth-child(4) { transition-delay: .16s }
+  .mobile-menu.is-open>a:nth-child(5) { transition-delay: .2s }
+
+  .mobile-menu:not(.is-open)>a {
+    transition-delay: 0s
   }
 
   .mobile-menu>a:not(.button) {
@@ -1221,12 +1278,23 @@ textarea {
     scroll-behavior: auto
   }
 
+  #main-content {
+    transition: none
+  }
+
   *,
   *:before,
   *:after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important
+  }
+
+  .menu-toggle span,
+  .mobile-menu,
+  .mobile-menu>a {
+    transition: none !important;
+    transition-delay: 0s !important
   }
 }
 
