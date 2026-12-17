@@ -617,7 +617,8 @@ textarea {
 }
 
 .vendor-list {
-  border-top: 1px solid var(--line)
+  border-top: 1px solid var(--line);
+  transform: translateY(-6px) scale(1.03);
 }
 
 .vendor-list div {
@@ -627,13 +628,13 @@ textarea {
   grid-template-columns: 34px 1fr auto 20px;
   gap: 8px;
   align-items: center;
-  font-size: 13px
+  font-size: 13px;
+  transition: padding-left .3s ease, color .3s ease;
 }
 
 .vendor-list div:hover {
   padding-left: 6px;
-  color: var(--gold)
-  
+  color: var(--gold);
 }
 
 .vendor-list div>span:first-child {
