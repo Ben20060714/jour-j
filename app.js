@@ -10,6 +10,7 @@ const routes = {
   gallery: { target: '#gallery', view: 'gallery', title: 'Mariages réels — Jour-J' },
   vendors: { target: '#vendors', view: 'vendors', title: 'Notre annuaire — Jour-J' },
   tools: { target: '#tools', view: 'tools', title: 'Outils — Jour-J' },
+  about: { target: '#about', view: 'about', title: 'À propos — Jour-J' },
   contact: { target: '#contact', view: 'contact', title: 'Commençons ensemble — Jour-J' }
 };
 
@@ -119,7 +120,7 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger) {
 
   const activeViews = document.querySelectorAll(`main [data-spa-route="${document.body.dataset.route}"]:not([hidden])`);
   activeViews.forEach((activeView) => {
-    activeView.querySelectorAll('.intro-grid, .values-grid, .section-heading, .gallery-tabs, .gallery-card, .directory-photo, .directory-copy, .tools-head, .tool-card, .quote-section > *, .contact-copy, .contact-form').forEach((element) => {
+    activeView.querySelectorAll('.intro-grid, .values-grid, .section-heading, .gallery-tabs, .gallery-card, .directory-photo, .directory-copy, .tools-head, .tool-card, .about-heading, .about-card, .quote-section > *, .contact-copy, .contact-form').forEach((element) => {
       gsap.from(element, {
         opacity: 0,
         y: 16,

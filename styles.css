@@ -674,6 +674,145 @@ textarea {
   max-width: none
 }
 
+.about {
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  padding-top: 120px;
+  padding-bottom: 120px
+}
+
+.about-heading,
+.about-grid {
+  max-width: 1196px;
+  margin-left: auto;
+  margin-right: auto
+}
+
+.about-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 53px
+}
+
+.about-heading h2 {
+  font: 500 76px/.91 var(--serif);
+  letter-spacing: -.045em;
+  margin: 0
+}
+
+.about-heading h2 em {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--gold)
+}
+
+.about-heading>p {
+  max-width: 280px;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 5px
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16px
+}
+
+.about-card {
+  min-height: 370px;
+  padding: 29px;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #fff
+}
+
+.about-company {
+  background: var(--blush)
+}
+
+.about-number {
+  position: absolute;
+  top: 27px;
+  right: 28px;
+  color: var(--gold);
+  font: 13px var(--serif)
+}
+
+.about-card-label {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 26px
+}
+
+.about-card h3 {
+  font: 500 43px var(--serif);
+  margin: 0 0 12px
+}
+
+.about-card>p:not(.about-card-label) {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 27px
+}
+
+.about-card .about-inspiration {
+  max-width: 430px;
+  border-left: 2px solid var(--gold);
+  padding-left: 13px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 23px;
+  margin-bottom: 0
+}
+
+.about-inspiration strong {
+  color: var(--gold);
+  font-weight: 600
+}
+
+.about-card .text-link {
+  position: absolute;
+  left: 29px;
+  bottom: 29px
+}
+
+.about-contacts {
+  border-top: 1px solid var(--line);
+  margin-top: 27px
+}
+
+.about-contacts a {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  transition: color .25s ease, padding-left .25s ease
+}
+
+.about-contacts a:hover {
+  color: var(--gold);
+  padding-left: 5px
+}
+
+.about-contacts span {
+  color: var(--muted)
+}
+
+.about-contacts strong {
+  font-weight: 500;
+  text-align: right
+}
+
 .tools-head,
 .tools-grid {
   max-width: 1196px;
@@ -1122,7 +1261,8 @@ textarea {
   .intro,
   .gallery-section,
   .directory,
-  .tools {
+  .tools,
+  .about {
     padding-top: 82px;
     padding-bottom: 82px
   }
@@ -1224,6 +1364,27 @@ textarea {
 
   .tools-head>p {
     margin-top: 25px
+  }
+
+  .about-heading {
+    display: block;
+    margin-bottom: 37px
+  }
+
+  .about-heading h2 {
+    font-size: 60px
+  }
+
+  .about-heading>p {
+    margin-top: 25px
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr
+  }
+
+  .about-card {
+    min-height: 350px
   }
 
   .tools-grid {
